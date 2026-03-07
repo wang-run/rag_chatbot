@@ -63,7 +63,7 @@ def get_qa_history_chain():
         请使用简介的语言回答用户
         \n\n
         """
-        "{content}"
+        "{context}"
     )
     qa_prompt = ChatPromptTemplate.from_messages(
         [
@@ -128,4 +128,5 @@ def main():
 
 
 if __name__ == '__main__':
+
     main()
