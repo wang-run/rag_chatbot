@@ -87,7 +87,7 @@ def gen_response(chain, input, char_history):
     response = chain.stream(
         {
             'input': input,
-            'chat_history': char_history
+            'char_history': char_history
         }
     )
     for res in response:
@@ -130,3 +130,4 @@ def main():
 if __name__ == '__main__':
 
     main()
+
