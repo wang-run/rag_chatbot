@@ -33,14 +33,13 @@ def combine_docs(docs):
 # %%
 from zhipuai_LLM import ZhipuaiLLM
 
-os.environ['ZHIPUAI_API_KEY'] = '3ec1cac6e4154570b2c4077aba149c29.trKjMfVNiFCa1igr'
 
 
 def get_qa_history_chain():
     retriever = get_retriever()
     llm = ZhipuaiLLM(
         model_name='GLM-4-Flash-250414',
-        api_key=os.environ('ZHIPUAI_API_KEY'),
+        api_key=os.environ.get('ZHIPUAI_API_KEY'),
         temperature=0.1
     )
     condense_question_system_template = (
@@ -75,6 +74,7 @@ def get_qa_history_chain():
     )
     qa_chain = (
             RunnablePassthrough().assign(context=combine_docs)
+            | qa_prompt
             | llm
             | StrOutputParser()
     )
@@ -108,7 +108,7 @@ def main():
     # 建立容器 高度为500px
     messages = st.container(height=550)
     # 把历史记录加载到聊天框中
-    for message in st.session_state:
+    for message in st.session_state.message:
         with messages.chat_message(message[0]):
             st.write(message[1])
     # 接受用户当前的输入
@@ -125,3 +125,7 @@ def main():
         with messages.chat_message('ai'):
             output = st.write_stream(answer)
         st.session_state.message.append(('ai', output))
+
+
+if __name__ == '__main__':
+    main()
