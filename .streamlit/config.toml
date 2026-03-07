@@ -1,0 +1,4 @@
+[server]
+fileWatcherType = 'none'
+#Streamlit中有一个叫watchdog的文件监器。vectordb = Chroma(....)时免费分配的系统监控数目不够，监视器崩溃
+#该命令可以关闭文件监视器
