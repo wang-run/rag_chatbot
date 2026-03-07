@@ -3,4 +3,8 @@ langchain
 langchain-core
 langchain-community
 zhipuai
+
 chromadb
+
+sniffio
+httpx
