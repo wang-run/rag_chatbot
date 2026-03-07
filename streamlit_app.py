@@ -1,8 +1,9 @@
-import streamlit as st
-from zhipuai import ZhipuAI
 import os
 #关闭chroma向服务器传输数据，防止程序运行时出现Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given类问题
 os.environ["ANONYMIZED_TELEMETRY"] = "False" 
+import streamlit as st
+
+
 from langchain_core.output_parsers import StrOutputParser
 from langchain_core.prompts import ChatPromptTemplate
 from langchain_core.runnables import RunnableBranch, RunnablePassthrough
@@ -132,5 +133,6 @@ def main():
 if __name__ == '__main__':
 
     main()
+
 
 
